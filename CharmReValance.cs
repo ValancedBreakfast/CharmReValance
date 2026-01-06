@@ -1017,7 +1017,7 @@ namespace CharmReValance
         {
             if (self.Fsm.GameObject.name == "Blocker Shield" && self.Fsm.Name == "Control" && self.State.Name == "Blocker Hit")
             {
-                //  Flag that a block occurred    —    Referenced by other effects
+                //  Flag that a block occurred    Â—    Referenced by other effects
                 baldurShellBlocked = true;
                 GameManager.instance.StartCoroutine(BaldurShellBlock());
                 //Log("Baldur Shell blocked");
@@ -1714,13 +1714,13 @@ namespace CharmReValance
                 if (self.State.Name == "Check HP")
                 {
                     self.integer1 = PlayerDataAccess.health + (PlayerDataAccess.equippedCharm_27 ? PlayerDataAccess.healthBlue : 0);
-                    self.integer2 = bloodiedValue;
+                    self.integer2 = bloodiedValue || 1; 
                     self.lessThan = FsmEvent.GetFsmEvent("FURY");
                 }
                 else if (self.State.Name == "Recheck")
                 {
                     self.integer1 = PlayerDataAccess.health + (PlayerDataAccess.equippedCharm_27 ? PlayerDataAccess.healthBlue : 0);
-                    self.integer2 = bloodiedValue;
+                    self.integer2 = bloodiedValue || 1;
                     self.lessThan = FsmEvent.GetFsmEvent("RETURN");
                 }
             }
